@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head">
+  <div><h1>Familles</h1></div>
+  <button onclick="document.getElementById('form-add').style.display='block'" class="btn">+ Nouvelle Famille</button>
+</div>
+
+<!-- ADD FORM -->
+<div id="form-add" class="card" style="display:none; background:#e0f3e6;">
+  <form method="POST" action="/familles/add" style="display:flex; gap:15px;">
+    <div style="flex:1;"><label>Libellé *</label><input type="text" name="libelle" required></div>
+    <div style="flex:2;"><label>Description</label><input type="text" name="description"></div>
+    <div style="align-self:end;"><button type="submit" class="btn">Enregistrer</button></div>
+  </form>
+</div>
+
+<!-- TABLE -->
+<div class="card">
+  <table>
+    <thead><tr><th>Libellé</th><th>Description</th><th>Session</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for f in familles %}
+      <tr>
+        <td><b>{{ f['libelle'] }}</b></td>
+        <td>{{ f['description'] or '-' }}</td>
+        <td><span class="session-icon s{{ f['session_id'][-1] }}">S{{ f['session_id'][-1] }}</span></td>
+        <td>
+          <a href="/familles/edit/{{ f['id'] }}" style="color:#0f766e; text-decoration:none; font-weight:bold; margin-right:10px;">Modifier</a>
+          <a href="/familles/delete/{{ f['id'] }}" style="color:#b91c1c; text-decoration:none; font-weight:bold;" onclick="return confirm('Supprimer cette famille ?');">Supprimer</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

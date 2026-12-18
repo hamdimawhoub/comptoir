@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Historique</h1></div></div>
+<div class="card">
+  <table><thead><tr><th>Facture</th><th>Date</th><th>Total</th><th>Session</th><th>Actions</th></tr></thead><tbody>
+    {% for s in sales %}
+    <tr>
+      <td>{{ s['n_facture'] }}</td><td>{{ s['date_facture'] }}</td><td>{{ "%.2f"|format(s['total_ttc']) }} MAD</td>
+      <td><span class="session-icon s{{ s['session_id'][-1] }}">S{{ s['session_id'][-1] }}</span></td>
+      <td>
+        <a href="/generate/{{ s['id'] }}/bl" class="btn" style="font-size:12px;">🚚 BL</a>
+        <a href="/generate/{{ s['id'] }}/avoir" class="btn" style="background:#b91c1c; font-size:12px;">↩️ Avoir</a>
+        <a href="/print/facture/{{ s['id'] }}" class="btn" style="background:#d99a00; font-size:12px;" target="_blank">🖨️ Facture</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

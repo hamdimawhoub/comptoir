@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Modifier Client</h1></div><a href="/clients" class="btn ghost">Retour</a></div>
+<div class="card">
+  <form method="POST" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+    <div><label>Raison Sociale *</label><input type="text" name="raison_sociale" value="{{ client['raison_sociale'] }}" required></div>
+    <div><label>Ville</label><input type="text" name="ville" value="{{ client['ville'] or '' }}"></div>
+    <div><label>Téléphone</label><input type="text" name="telephone" value="{{ client['telephone'] or '' }}"></div>
+    <div><label>ICE</label><input type="text" name="ice" value="{{ client['ice'] or '' }}"></div>
+    <div><label>Email</label><input type="email" name="email" value="{{ client['email'] or '' }}"></div>
+    <div><label>Code Postal</label><input type="text" name="code_postal" value="{{ client['code_postal'] or '' }}"></div>
+    <div><label>Adresse</label><input type="text" name="adresse" value="{{ client['adresse'] or '' }}"></div>
+    <div style="grid-column: span 3; text-align:right;"><button type="submit" class="btn">Enregistrer les modifications</button></div>
+  </form>
+</div>
+{% endblock %}

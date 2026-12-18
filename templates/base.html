@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Comptoir. Gestion Commerciale</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f3f5f2; --card:#fff; --ink:#16211f; --mut:#667370; --line:#e0e5e1; --acc:#0f766e; --gold:#d99a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+  h1, h2, .brand { font-family:"Bricolage Grotesque", Georgia, serif; margin:0; }
+  .app { display:grid; grid-template-columns:232px 1fr; min-height:100vh; }
+  
+  /* Sidebar */
+  aside { background:#10312f; padding:24px 14px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; overflow-y:auto; }
+  .brand { color:#ffffff; font-size:24px; padding:0 10px; } .brand i { font-style:normal; color:#d99a00; }
+  .sub { padding:2px 10px 24px; font-size:13px; color:#bcd2cd; }
+  
+  /* Navigation Links */
+  nav a { display:block; text-decoration:none; color:#bcd2cd !important; padding:10px 12px; border-radius:8px; margin-bottom:2px; border-left:3px solid transparent; transition: background 0.2s; }
+  nav a:hover { background:#ffffff14 !important; color:#ffffff !important; }
+  nav a.on { background:#ffffff1f !important; color:#ffffff !important; border-left-color:#d99a00 !important; font-weight:600; }
+  .nav-title { padding: 15px 12px 5px; font-size: 11px; color: #bcd2cd; opacity: 0.6; letter-spacing: 1px; font-weight: bold; text-transform: uppercase; }
+  
+  /* Session Container */
+  .session-container { margin-top: auto; padding-top: 20px; border-top: 1px solid #ffffff1f; }
+  .session-badge { display: block; background:#ffffff1f; color:#d99a00; padding:6px 10px; border-radius:99px; font-size:12px; font-weight:600; text-align:center; border:1px solid #d99a00; margin-bottom: 10px; }
+  
+  /* Main Content */
+  main { padding:30px 36px; overflow-y:auto; height:100vh; }
+  .head { display:flex; justify-content:space-between; align-items:end; margin-bottom:22px; flex-wrap:wrap; gap:15px; }
+  h1 { font-size:30px; color:#16211f; } .mut { color:#667370; }
+  
+  /* Cards & KPIs */
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:22px; }
+  .k { background:#ffffff; border:1px solid #e0e5e1; border-radius:10px; padding:16px 18px; }
+  .k b { display:block; font:700 26px "Bricolage Grotesque", serif; margin-top:4px; }
+  .k.hot { background:#10312f; color:#fff; border-color:#10312f; } .k.hot .mut { color:#bcd2cd; } .k.hot b { color:#d99a00; }
+  .card { background:#ffffff; border:1px solid #e0e5e1; border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+  
+  /* Tables */
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th { text-align:left; font-weight:600; color:#667370; font-size:13px; padding:8px 12px; border-bottom:1px solid #e0e5e1; }
+  td { padding:11px 12px; border-bottom:1px solid #e0e5e1; color:#16211f; }
+  .scroll { overflow-x:auto; }
+  
+  /* Forms & Buttons */
+  input, select { font:inherit; padding:9px 12px; border:1px solid #e0e5e1; border-radius:8px; width:100%; margin-bottom:10px; color:#16211f; }
+  label { font-size:13px; font-weight:bold; color:#667370; display:block; margin-bottom:4px; }
+  .btn { background:#0f766e; color:#ffffff; border:0; border-radius:8px; padding:9px 16px; cursor:pointer; font-weight:600; text-decoration:none; display:inline-block; font-size:14px; }
+  .btn.ghost { background:#e0e5e1; color:#16211f; }
+  
+  /* ⭐ THE SESSION ICONS CSS ⭐ */
+  .session-icon { 
+      display: inline-block; 
+      padding: 2px 8px; 
+      border-radius: 4px; 
+      font-size: 11px; 
+      font-weight: bold; 
+      color: white; 
+  }
+  .s1 { background: #0f766e; } /* Session 1 - Green */
+  .s2 { background: #2563eb; } /* Session 2 - Blue */
+  .s3 { background: #b45309; } /* Session 3 - Orange */
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">Comptoir<i>.</i></div>
+    <div class="sub">Gestion commerciale</div>
+    <nav>
+      <div class="nav-title">Général</div>
+      <a href="/dashboard" class="{{ 'on' if request.path == '/dashboard' else '' }}">Tableau de bord</a>
+      <a href="/clients" class="{{ 'on' if request.path == '/clients' else '' }}">Clients</a>
+      <a href="/articles" class="{{ 'on' if request.path == '/articles' else '' }}">Articles & Stock</a>
+      <a href="/suppliers" class="{{ 'on' if request.path == '/suppliers' else '' }}">Fournisseurs</a>
+      <a href="/familles" class="{{ 'on' if request.path == '/familles' else '' }}">Familles</a>
+      
+      <div class="nav-title">Ventes</div>
+      <a href="/sales" class="{{ 'on' if request.path == '/sales' else '' }}">Enregistrer une vente</a>
+      <a href="/history" class="{{ 'on' if request.path == '/history' else '' }}">Historique</a>
+      
+      <div class="nav-title">Documents</div>
+      <a href="/factures" class="{{ 'on' if request.path == '/factures' else '' }}">Factures</a>
+      <a href="/commandes" class="{{ 'on' if request.path == '/commandes' else '' }}">Commandes</a>
+      <a href="/reglements" class="{{ 'on' if request.path == '/reglements' else '' }}">Règlements</a>
+      
+      <div class="nav-title">Achats & Gestion</div>
+      <a href="/achats" class="{{ 'on' if request.path == '/achats' else '' }}">Achats</a>
+      <a href="/charges" class="{{ 'on' if request.path == '/charges' else '' }}">Charges</a>
+      
+      <div class="nav-title">Analyse</div>
+      <a href="/caisse" class="{{ 'on' if request.path == '/caisse' else '' }}">Caisse</a>
+      <a href="/reports" class="{{ 'on' if request.path == '/reports' else '' }}">Rapports</a>
+    </nav>
+    <div class="session-container">
+        <div class="session-badge">{{ session['session_name'] }}</div>
+        <a href="/logout" style="color:#bcd2cd; text-align:center; font-size:13px; text-decoration:none;">Déconnexion</a>
+    </div>
+  </aside>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}
+          <div style="padding:10px; margin-bottom:20px; border-radius:8px; background:{{ '#fbe3e3' if category == 'error' else '#e0f3e6' }}; color:{{ '#b91c1c' if category == 'error' else '#15803d' }};">{{ message }}</div>
+      {% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

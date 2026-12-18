@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Modifier Article</h1></div><a href="/articles" class="btn ghost">Retour</a></div>
+<div class="card">
+  <form method="POST" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+    <div><label>Référence</label><input type="text" name="reference" value="{{ article['reference'] }}" readonly></div>
+    <div><label>Désignation</label><input type="text" name="designation" value="{{ article['designation'] }}"></div>
+    <div><label>Famille</label><select name="id_famille">{% for f in familles %}<option value="{{ f['id'] }}" {% if f['id'] == article['id_famille'] %}selected{% endif %}>{{ f['libelle'] }}</option>{% endfor %}</select></div>
+    <div><label>Prix Achat</label><input type="number" step="0.01" name="prix_achat" value="{{ article['prix_achat'] }}"></div>
+    <div><label>Prix Vente</label><input type="number" step="0.01" name="prix_vente" value="{{ article['prix_vente'] }}"></div>
+    <div><label>TVA (%)</label><input type="number" step="0.01" name="tva" value="{{ article['tva'] }}"></div>
+    <div><label>Stock</label><input type="number" name="stock" value="{{ article['stock'] }}"></div>
+    <div><label>Seuil Alerte</label><input type="number" name="seuil_alerte" value="{{ article['seuil_alerte'] }}"></div>
+    <div style="grid-column: span 3; text-align:right;"><button type="submit" class="btn">Enregistrer</button></div>
+  </form>
+</div>
+{% endblock %}

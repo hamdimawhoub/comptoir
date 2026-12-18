@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Factures</h1></div></div>
+<div class="card">
+  <table><thead><tr><th>N° Facture</th><th>Date</th><th>Total TTC</th></tr></thead><tbody>
+    {% for f in factures %}
+    <tr><td>{{ f['n_facture'] }}</td><td>{{ f['date_facture'] }}</td><td>{{ "%.2f"|format(f['total_ttc']) }} MAD</td></tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

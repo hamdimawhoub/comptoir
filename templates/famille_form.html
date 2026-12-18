@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Modifier Famille</h1></div><a href="/familles" class="btn ghost">Retour</a></div>
+<div class="card">
+  <form method="POST" style="display:flex; gap:15px;">
+    <div style="flex:1;"><label>Libellé *</label><input type="text" name="libelle" value="{{ famille['libelle'] }}" required></div>
+    <div style="flex:2;"><label>Description</label><input type="text" name="description" value="{{ famille['description'] or '' }}"></div>
+    <div style="align-self:end;"><button type="submit" class="btn">Enregistrer</button></div>
+  </form>
+</div>
+{% endblock %}

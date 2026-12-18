@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Enregistrer une vente</h1></div></div>
+<div class="card">
+  <form method="POST" style="display:flex; gap:15px; align-items:end;">
+    <div style="flex:2;"><label>Client *</label><select name="id_client" required>{% for c in clients %}<option value="{{ c['id'] }}">{{ c['raison_sociale'] }}</option>{% endfor %}</select></div>
+    <div style="flex:2;"><label>Article</label><select name="article_id">{% for a in articles %}<option value="{{ a['id'] }}">{{ a['designation'] }}</option>{% endfor %}</select></div>
+    <div style="flex:1;"><label>Qté</label><input type="number" name="qty" value="1" min="1"></div>
+    <div style="flex:1;"><label>Prix</label><input type="number" step="0.01" name="price" required></div>
+    <div><button type="submit" class="btn">Vendre</button></div>
+  </form>
+</div>
+{% endblock %}

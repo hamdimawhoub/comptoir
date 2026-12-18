@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head">
+  <div><h1>Clients</h1></div>
+  <button onclick="document.getElementById('form-add').style.display='block'" class="btn">+ Nouveau Client</button>
+</div>
+
+<!-- ADD FORM -->
+<div id="form-add" class="card" style="display:none; background:#e0f3e6;">
+  <form method="POST" action="/clients/add" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+    <div><label>Raison Sociale *</label><input type="text" name="raison_sociale" required></div>
+    <div><label>Ville</label><input type="text" name="ville"></div>
+    <div><label>Téléphone</label><input type="text" name="telephone"></div>
+    <div><label>ICE</label><input type="text" name="ice"></div>
+    <div><label>Email</label><input type="email" name="email"></div>
+    <div><label>Code Postal</label><input type="text" name="code_postal"></div>
+    <div><label>Adresse</label><input type="text" name="adresse"></div>
+    <div style="grid-column: span 3; text-align:right;"><button type="submit" class="btn">Enregistrer</button></div>
+  </form>
+</div>
+
+<!-- TABLE -->
+<div class="card">
+  <table>
+    <thead><tr><th>Raison Sociale</th><th>Ville</th><th>ICE</th><th>Session</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for c in clients %}
+      <tr>
+        <td><b>{{ c['raison_sociale'] }}</b></td>
+        <td>{{ c['ville'] or '-' }}</td>
+        <td>{{ c['ice'] or '-' }}</td>
+        <td><span class="session-icon s{{ c['session_id'][-1] }}">S{{ c['session_id'][-1] }}</span></td>
+        <td>
+          <a href="/clients/edit/{{ c['id'] }}" style="color:#0f766e; text-decoration:none; font-weight:bold; margin-right:10px;">Modifier</a>
+          <a href="/clients/delete/{{ c['id'] }}" style="color:#b91c1c; text-decoration:none; font-weight:bold;" onclick="return confirm('Supprimer ce client ?');">Supprimer</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

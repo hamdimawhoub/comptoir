@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Modifier Fournisseur</h1></div><a href="/suppliers" class="btn ghost">Retour</a></div>
+<div class="card">
+  <form method="POST" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+    <div><label>Raison Sociale *</label><input type="text" name="raison_sociale" value="{{ supplier['raison_sociale'] }}" required></div>
+    <div><label>Ville</label><input type="text" name="ville" value="{{ supplier['ville'] or '' }}"></div>
+    <div><label>Téléphone</label><input type="text" name="telephone" value="{{ supplier['telephone'] or '' }}"></div>
+    <div><label>ICE</label><input type="text" name="ice" value="{{ supplier['ice'] or '' }}"></div>
+    <div><label>Email</label><input type="email" name="email" value="{{ supplier['email'] or '' }}"></div>
+    <div style="grid-column: span 3; text-align:right;"><button type="submit" class="btn">Enregistrer les modifications</button></div>
+  </form>
+</div>
+{% endblock %}

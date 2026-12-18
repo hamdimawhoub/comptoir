@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head">
+  <div><h1>Règlements</h1></div>
+  <button onclick="document.getElementById('form-add').style.display='block'" class="btn">+ Nouveau Règlement</button>
+</div>
+
+<div id="form-add" class="card" style="display:none; background:#e0f3e6;">
+  <form method="POST" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+    <div><label>Facture</label><select name="id_facture">{% for f in factures %}<option value="{{ f['id'] }}">{{ f['n_facture'] }} ({{ f['total_ttc'] }} MAD)</option>{% endfor %}</select></div>
+    <div><label>Montant</label><input type="number" step="0.01" name="montant" required></div>
+    <div><label>Mode</label><select name="mode"><option value="Espèces">Espèces</option><option value="Chèque">Chèque</option><option value="Virement">Virement</option></select></div>
+    <div><label>Référence</label><input type="text" name="reference"></div>
+    <div><label>Remarques</label><input type="text" name="remarques"></div>
+    <div style="grid-column: span 3; text-align:right;"><button type="submit" class="btn">Enregistrer</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <table><thead><tr><th>ID</th><th>Facture</th><th>Date</th><th>Montant</th><th>Mode</th><th>Réf.</th></tr></thead><tbody>
+    {% for r in reglements %}
+    <tr>
+      <td>{{ r['id'] }}</td><td>{{ r['n_facture'] }}</td><td>{{ r['date_reglement'] }}</td>
+      <td>{{ "%.2f"|format(r['montant']) }} MAD</td><td>{{ r['mode'] }}</td><td>{{ r['reference'] or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

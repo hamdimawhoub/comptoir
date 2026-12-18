@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Tableau de bord</h1><div class="mut">Vue d'ensemble de la gestion commerciale</div></div></div>
+
+<!-- TOP KPIs -->
+<div class="kpis">
+  <div class="k hot"><span class="mut">Chiffre d'affaires</span><b>{{ "%.2f"|format(ca_total) }} MAD</b></div>
+  <div class="k"><span class="mut">Reste à encaisser</span><b>{{ "%.2f"|format(unpaid) }} MAD</b></div>
+  <div class="k"><span class="mut">Total Achats</span><b style="color:#b91c1c;">{{ "%.2f"|format(total_achats) }} MAD</b></div>
+  <div class="k"><span class="mut">Charges</span><b style="color:#b91c1c;">{{ "%.2f"|format(total_charges) }} MAD</b></div>
+</div>
+
+<!-- SECONDARY KPIs -->
+<div class="kpis">
+  <div class="k"><span class="mut">Clients</span><b>{{ nb_clients }}</b></div>
+  <div class="k"><span class="mut">Articles</span><b>{{ nb_articles }}</b></div>
+  <div class="k"><span class="mut">Alertes Stock</span><b style="color:#b91c1c;">{{ stock_alerts|length }}</b></div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <!-- RECENT SALES -->
+    <div class="card">
+        <h2>Dernières Ventes</h2>
+        <table><thead><tr><th>Date</th><th>Client</th><th>Total</th><th>Session</th></tr></thead><tbody>
+            {% for s in recent_sales %}
+            <tr>
+                <td>{{ s['date_facture'] }}</td>
+                <td>{{ s['raison_sociale'] or 'Client de passage' }}</td>
+                <td>{{ "%.2f"|format(s['total_ttc']) }} MAD</td>
+                <td><span class="session-icon {{ s['session_id'] }}">S{{ s['session_id'][-1] }}</span></td>
+            </tr>
+            {% else %}<tr><td colspan="4">Aucune vente récente.</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+
+    <!-- STOCK ALERTS -->
+    <div class="card">
+        <h2>Alertes de Stock</h2>
+        <table><thead><tr><th>Article</th><th>Stock</th><th>Seuil</th></tr></thead><tbody>
+            {% for s in stock_alerts %}
+            <tr>
+                <td><b>{{ s['designation'] }}</b></td>
+                <td style="color:#b91c1c; font-weight:bold;">{{ s['stock'] }}</td>
+                <td>{{ s['seuil_alerte'] }}</td>
+            </tr>
+            {% else %}<tr><td colspan="3">Aucun stock critique.</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+
+    <!-- RECENT COMMANDES -->
+    <div class="card">
+        <h2>Dernières Commandes</h2>
+        <table><thead><tr><th>Date</th><th>Client</th><th>Statut</th></tr></thead><tbody>
+            {% for c in recent_commandes %}
+            <tr>
+                <td>{{ c['date_cmd'] }}</td>
+                <td>{{ c['raison_sociale'] or '-' }}</td>
+                <td>{{ c['statut'] }}</td>
+            </tr>
+            {% else %}<tr><td colspan="3">Aucune commande récente.</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+
+    <!-- TOP CLIENTS -->
+    <div class="card">
+        <h2>Meilleurs Clients</h2>
+        <table><thead><tr><th>Client</th><th>Total Dépensé</th></tr></thead><tbody>
+            {% for c in top_clients %}
+            <tr>
+                <td><b>{{ c['raison_sociale'] }}</b></td>
+                <td>{{ "%.2f"|format(c['total']) }} MAD</td>
+            </tr>
+            {% else %}<tr><td colspan="2">Aucune donnée.</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+</div>
+{% endblock %}

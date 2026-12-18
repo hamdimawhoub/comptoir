@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Connexion</title>
+<style>body{margin:0;background:#10312f;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;}.card{background:white;padding:40px;border-radius:16px;width:400px;}h1{color:#10312f;}select,input{width:100%;padding:12px;margin-bottom:15px;border:1px solid #e0e5e1;border-radius:8px;box-sizing:border-box;}button{width:100%;padding:12px;background:#0f766e;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer;}</style></head>
+<body><div class="card"><h1>Comptoir.</h1><p>Sélectionnez votre session</p>
+{% if error %}<div style="color:red;">{{ error }}</div>{% endif %}
+<form method="POST"><select name="session_id">{% for sid, info in sessions.items() %}<option value="{{ sid }}">{{ info.name }}</option>{% endfor %}</select>
+<input type="password" name="password" placeholder="Mot de passe" required><button type="submit">Entrer</button></form></div></body></html>

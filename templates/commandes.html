@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head">
+  <div><h1>Commandes</h1></div>
+  <button onclick="document.getElementById('form-add').style.display='block'" class="btn">+ Nouvelle Commande</button>
+</div>
+
+<div id="form-add" class="card" style="display:none; background:#e0f3e6;">
+  <form method="POST" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px;">
+    <div><label>Client</label><select name="id_client">{% for c in clients %}<option value="{{ c['id'] }}">{{ c['raison_sociale'] }}</option>{% endfor %}</select></div>
+    <div><label>Article</label><select name="article_id">{% for a in articles %}<option value="{{ a['id'] }}">{{ a['designation'] }}</option>{% endfor %}</select></div>
+    <div><label>Quantité</label><input type="number" name="qty" value="1" min="1" required></div>
+    <div><label>Prix Unitaire</label><input type="number" step="0.01" name="price" required></div>
+    <div><label>Remise (%)</label><input type="number" step="0.01" name="remise" value="0"></div>
+    <div><label>Remarques</label><input type="text" name="remarques"></div>
+    <div style="grid-column: span 3; text-align:right;"><button type="submit" class="btn">Enregistrer</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <table><thead><tr><th>ID</th><th>Date</th><th>Client</th><th>Total</th><th>Statut</th><th>Remarques</th></tr></thead><tbody>
+    {% for c in commandes %}
+    <tr>
+      <td>{{ c['id'] }}</td><td>{{ c['date_cmd'] }}</td><td>{{ c['raison_sociale'] }}</td>
+      <td>{{ "%.2f"|format(c['total']) }} MAD</td><td>{{ c['statut'] }}</td><td>{{ c['remarques'] or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

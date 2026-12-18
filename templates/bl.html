@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Bons de Livraison</h1></div></div>
+<div class="card">
+  <table><thead><tr><th>N° BL</th><th>Date</th><th>Actions</th></tr></thead><tbody>
+    {% for d in docs %}
+    <tr><td>{{ d['n_bl'] }}</td><td>{{ d['date_bl'] }}</td>
+    <td><a href="/print/bl/{{ d['id_facture'] }}" target="_blank" class="btn" style="background:#d99a00; font-size:12px;">🖨️ Imprimer</a></td></tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}
